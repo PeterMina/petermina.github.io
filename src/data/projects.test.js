@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { expect, test } from "vitest";
-import { featuredProjects, projects, validateProjects } from "./projects.js";
+import { assertValidProjects, featuredProjects, projects, validateProjects } from "./projects.js";
 import { p } from "../test/projectFixture.js";
 
 const episodes = (...ns) => ns.map((n) => ({ n, title: `Ep ${n}`, youtubeId: null }));
@@ -145,4 +145,23 @@ test("the approved pictures and clips are on their projects", () => {
   }
   expect(bySlug.kholysthenics.image).toBeNull();
   expect(bySlug["volleyball-button"].image).toBeNull();
+});
+
+test("rejects a project whose tags, links or episodes are not lists", () => {
+  const errors = validateProjects([
+    p({ slug: "a", tags: undefined }),
+    p({ slug: "b", links: "https://example.com" }),
+    p({ slug: "c", series: { trailer: null, episodes: undefined } }),
+  ]);
+  expect(errors).toContain("a: tags must be a list");
+  expect(errors).toContain("b: links must be a list");
+  expect(errors).toContain("c: series episodes must be a list");
+});
+
+test("assertValidProjects stops the build and names every problem", () => {
+  const pasted = { trailer: null, episodes: [{ n: 1, title: "A", youtubeId: "https://youtu.be/abcdefghijk" }] };
+  expect(() => assertValidProjects([p({ slug: "a", series: pasted })])).toThrow(
+    /a: episode 1 youtubeId must be the 11-character video id, not a link/,
+  );
+  expect(() => assertValidProjects([p()])).not.toThrow();
 });
