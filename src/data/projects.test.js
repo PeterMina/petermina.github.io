@@ -108,3 +108,28 @@ test("featuredProjects keeps order and only featured", () => {
   const list = [p({ slug: "a" }), p({ slug: "b", featured: false }), p({ slug: "c" })];
   expect(featuredProjects(list).map((x) => x.slug)).toEqual(["a", "c"]);
 });
+
+test("the public projects, newest work first", () => {
+  expect(projects.map((x) => x.slug)).toEqual([
+    "stepup",
+    "kholysthenics",
+    "volleyball-ai",
+    "volleyball-button",
+    "volleyball-reels",
+    "khemical",
+    "kando",
+    "snake-ai",
+    "alex-eagles",
+    "space-apps-2024",
+  ]);
+});
+
+test("each series has every planned episode", () => {
+  const bySlug = Object.fromEntries(projects.map((x) => [x.slug, x]));
+  expect(bySlug.stepup.series.episodes).toHaveLength(11);
+  expect(bySlug.kholysthenics.series.episodes).toHaveLength(9);
+  expect(bySlug["volleyball-ai"].series.episodes).toHaveLength(10);
+  expect(bySlug["volleyball-ai"].series.trailer).toEqual({ title: "Start with the ending", youtubeId: null });
+  expect(bySlug.stepup.series.episodes[0].title).toBe("Why I am copying a $400 chess board");
+  expect(bySlug.kholysthenics.series.episodes[4].title).toBe('The page that said "Loading…" forever');
+});
