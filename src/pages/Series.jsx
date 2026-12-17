@@ -5,18 +5,20 @@ import { YouTubeFacade } from "./YouTubeFacade.jsx";
 // The video series, first thing on a project page: the player (once anything is
 // published), then every episode in order, watchable or marked coming soon.
 export function Series({ series }) {
-  const [current, setCurrent] = useState(() => featuredVideo(series));
-  const [startPlaying, setStartPlaying] = useState(false);
+  // plays counts Watch presses: each one remounts the player so it starts, even on the same video.
+  const [player, setPlayer] = useState(() => ({ video: featuredVideo(series), plays: 0 }));
+  const current = player.video;
 
   const rows = [
     ...(series.trailer ? [{ key: "trailer", number: "", label: "Trailer", ...series.trailer }] : []),
     ...series.episodes.map((ep) => ({ key: `ep-${ep.n}`, number: String(ep.n), label: `Episode ${ep.n}`, ...ep })),
   ];
 
-  const watch = (row) => {
-    setCurrent({ youtubeId: row.youtubeId, title: row.title, label: row.label });
-    setStartPlaying(true);
-  };
+  const watch = (row) =>
+    setPlayer((prev) => ({
+      video: { youtubeId: row.youtubeId, title: row.title, label: row.label },
+      plays: prev.plays + 1,
+    }));
 
   return (
     <section aria-labelledby="series-heading" className="mt-20">
@@ -31,10 +33,10 @@ export function Series({ series }) {
         <figure className="mb-8">
           <div className="border-8 border-black aspect-video bg-black">
             <YouTubeFacade
-              key={current.youtubeId}
+              key={`${current.youtubeId}-${player.plays}`}
               youtubeId={current.youtubeId}
               title={current.title}
-              autoplay={startPlaying}
+              autoplay={player.plays > 0}
             />
           </div>
           <figcaption className="mt-3 text-lg font-light">
