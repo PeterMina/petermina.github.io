@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "vitest";
 import { p } from "../src/test/projectFixture.js";
-import { checkNoMacPaths, checkPages, checkReserved } from "./check-dist.mjs";
+import { checkNoMacPaths, checkPages, checkPageWeight, checkReserved } from "./check-dist.mjs";
 
 function dist(files) {
   const dir = mkdtempSync(join(tmpdir(), "dist-"));
@@ -54,4 +54,23 @@ test("checkNoMacPaths flags a Mac folder path in built files", () => {
     "assets/a.js contains a Mac folder path (/Users/)",
   ]);
   expect(checkNoMacPaths(dist({ "assets/a.js": "ok", "images/x.png": "/Users/ in a binary is ignored" }))).toEqual([]);
+});
+
+const pageLoading = (...files) =>
+  files.map((f, i) => (i === 0 ? `<script type="module" crossorigin src="/${f}"></script>` : `<link rel="modulepreload" crossorigin href="/${f}">`)).join("");
+
+test("checkPageWeight passes a light page", () => {
+  const dir = dist({ "projects/a/index.html": pageLoading("assets/main.js", "assets/react.js"), "assets/main.js": "x".repeat(1000), "assets/react.js": "y".repeat(2000) });
+  expect(checkPageWeight(dir, [p({ slug: "a" })])).toEqual([]);
+});
+
+test("checkPageWeight flags three.js and too much JS", () => {
+  const dir = dist({
+    "projects/a/index.html": pageLoading("assets/main.js", "assets/index.js"),
+    "assets/main.js": "x".repeat(10),
+    "assets/index.js": "new WebGLRenderer();" + "z".repeat(300000),
+  });
+  const errors = checkPageWeight(dir, [p({ slug: "a" })]);
+  expect(errors).toContain("a: loads three.js (assets/index.js)");
+  expect(errors).toContain("a: 300030 bytes of JS (max 300000)");
 });
