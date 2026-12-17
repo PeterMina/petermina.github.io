@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "../styles/base.css";
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
