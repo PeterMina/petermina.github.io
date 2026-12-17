@@ -1,6 +1,6 @@
 // Checks the built site in dist/ before it is published.
 // Run: node scripts/check-dist.mjs  (after `vite build`). Exits 1 on any problem.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -62,12 +62,24 @@ export function checkReserved(distDir) {
     .map((entry) => `dist/${entry.name} would hide the ${entry.name} repo's Pages site`);
 }
 
-function textFiles(dir, base = dir) {
+function filesMatching(pattern, dir, base = dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const full = join(dir, entry.name);
-    if (entry.isDirectory()) return textFiles(full, base);
-    return /\.(html|js|css|json)$/.test(entry.name) ? [relative(base, full)] : [];
+    if (entry.isDirectory()) return filesMatching(pattern, full, base);
+    return pattern.test(entry.name) ? [relative(base, full)] : [];
   });
+}
+
+const textFiles = (dir) => filesMatching(/\.(html|js|css|json)$/, dir);
+
+const MAX_CLIP_BYTES = 4194304;
+
+/** Every clip stays small enough for a phone on a slow connection. */
+export function checkMedia(distDir) {
+  return filesMatching(/\.mp4$/, distDir)
+    .map((file) => [file, statSync(join(distDir, file)).size])
+    .filter(([, bytes]) => bytes > MAX_CLIP_BYTES)
+    .map(([file, bytes]) => `${file}: ${bytes} bytes (max ${MAX_CLIP_BYTES})`);
 }
 
 /** No built text file may contain a Mac folder path. */
@@ -107,7 +119,7 @@ function loadProjects() {
 }
 
 // Every check* function in this file. Each gets (distDir, projects) and returns error strings.
-const CHECKS = [checkFonts, checkPages, checkReserved, checkNoMacPaths, checkPageWeight];
+const CHECKS = [checkFonts, checkPages, checkReserved, checkNoMacPaths, checkPageWeight, checkMedia];
 
 /** Runs every check against dist/ and returns all errors. */
 export function runChecks(distDir = join(root, "dist")) {

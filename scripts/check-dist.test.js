@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "vitest";
 import { p } from "../src/test/projectFixture.js";
-import { checkNoMacPaths, checkPages, checkPageWeight, checkReserved } from "./check-dist.mjs";
+import { checkMedia, checkNoMacPaths, checkPages, checkPageWeight, checkReserved } from "./check-dist.mjs";
 
 function dist(files) {
   const dir = mkdtempSync(join(tmpdir(), "dist-"));
@@ -73,4 +73,12 @@ test("checkPageWeight flags three.js and too much JS", () => {
   const errors = checkPageWeight(dir, [p({ slug: "a" })]);
   expect(errors).toContain("a: loads three.js (assets/index.js)");
   expect(errors).toContain("a: 300030 bytes of JS (max 300000)");
+});
+
+test("checkMedia flags a clip over 4 MB anywhere in dist", () => {
+  const dir = dist({
+    "assets/projects/a/clip.mp4": "x".repeat(4194304),
+    "assets/projects/b/clip.mp4": "x".repeat(4194305),
+  });
+  expect(checkMedia(dir)).toEqual(["assets/projects/b/clip.mp4: 4194305 bytes (max 4194304)"]);
 });
