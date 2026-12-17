@@ -11,7 +11,7 @@ export function TryIt({ demo, name }) {
           href={demo.url}
           target="_blank"
           rel="noreferrer"
-          className="inline-block px-8 py-4 text-xl bg-black text-primary hover:bg-gold hover:text-black focus-visible:outline-4 focus-visible:outline-gold"
+          className="inline-block px-8 py-4 text-xl bg-black text-primary hover:bg-gold hover:text-black focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black"
         >
           Open the demo
         </a>
@@ -34,7 +34,7 @@ export function TryIt({ demo, name }) {
       )}
 
       {demo.kind === "images" && (
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className={demo.images.length > 1 ? "grid gap-6 md:grid-cols-2" : "grid gap-6"}>
           {demo.images.map((src, i) => (
             <img
               key={src}
