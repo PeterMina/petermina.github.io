@@ -4,9 +4,11 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { writePages } from "./scripts/pages.mjs";
+import { assertValidProjects } from "./src/data/projects.js";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const projects = JSON.parse(readFileSync(new URL("./src/data/projects.json", import.meta.url), "utf8"));
+assertValidProjects(projects); // a pasted YouTube link or a missing field stops the build here
 
 // https://vite.dev/config/
 export default defineConfig({

@@ -31,7 +31,8 @@ function checkAsset(path, what) {
 function checkSeries(series) {
   if (series === null) return [];
   const problems = [];
-  const episodes = series.episodes ?? [];
+  if (!Array.isArray(series.episodes)) return ["series episodes must be a list"];
+  const episodes = series.episodes;
   if (series.trailer) problems.push(...checkYoutubeId(series.trailer.youtubeId, "trailer"));
   if (episodes.some((ep, i) => ep.n !== i + 1)) {
     problems.push("episodes must be numbered 1, 2, 3… in order");
@@ -64,6 +65,8 @@ function checkProject(project) {
   for (const field of ["name", "tagline", "description"]) {
     if (isBlank(project[field])) problems.push(`${field} is empty`);
   }
+  if (!Array.isArray(project.tags)) problems.push("tags must be a list");
+  if (!Array.isArray(project.links)) problems.push("links must be a list");
   if (project.image !== null) problems.push(...checkAsset(project.image, "image"));
   problems.push(...checkSeries(project.series));
   problems.push(...checkDemo(project.demo));
@@ -87,6 +90,14 @@ export function validateProjects(list) {
     errors.push(...checkProject(project).map((problem) => `${slug}: ${problem}`));
   }
   return errors;
+}
+
+/** Throws with every problem listed, so a bad projects.json stops the build instead of going live. */
+export function assertValidProjects(list) {
+  const errors = validateProjects(list);
+  if (errors.length > 0) {
+    throw new Error(`src/data/projects.json has ${errors.length} problem(s):\n- ${errors.join("\n- ")}`);
+  }
 }
 
 /** The projects shown on the home page, in list order. */
