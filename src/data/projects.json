@@ -1,5 +1,259 @@
 [
   {
+    "slug": "stepup",
+    "name": "StepUp to ChessUp",
+    "tagline": "Coaching lights for a normal chess board, from a webcam and a laptop.",
+    "description": "A webcam above a normal chess board, a browser app on the laptop, and ChessUp-style coaching lights drawn on the screen: lift a piece and its moves light up green, blue or red by how good they are. Stockfish can also play against you. ChessUp is a trademark of Bryght Labs; this project is not affiliated with them.",
+    "tags": [
+      "TypeScript",
+      "React",
+      "Stockfish",
+      "chess.js",
+      "Computer vision"
+    ],
+    "image": null,
+    "featured": true,
+    "series": {
+      "trailer": null,
+      "episodes": [
+        {
+          "n": 1,
+          "title": "Why I am copying a $400 chess board",
+          "youtubeId": null
+        },
+        {
+          "n": 2,
+          "title": "The plan on paper",
+          "youtubeId": null
+        },
+        {
+          "n": 3,
+          "title": "Teaching the camera where the squares are",
+          "youtubeId": null
+        },
+        {
+          "n": 4,
+          "title": "Hands, shadows and a flickering camera",
+          "youtubeId": null
+        },
+        {
+          "n": 5,
+          "title": "Chess rules do the recognition",
+          "youtubeId": null
+        },
+        {
+          "n": 6,
+          "title": "Stockfish in the browser, and the colours",
+          "youtubeId": null
+        },
+        {
+          "n": 7,
+          "title": "A board on the screen",
+          "youtubeId": null
+        },
+        {
+          "n": 8,
+          "title": "It plays a whole game by itself",
+          "youtubeId": null
+        },
+        {
+          "n": 9,
+          "title": "The review that found five bugs",
+          "youtubeId": null
+        },
+        {
+          "n": 10,
+          "title": "First contact with the real board (filmed live)",
+          "youtubeId": null
+        },
+        {
+          "n": 11,
+          "title": "Make it see my board, not a drawn one",
+          "youtubeId": null
+        }
+      ]
+    },
+    "demo": null,
+    "repo": null,
+    "links": []
+  },
+  {
+    "slug": "kholysthenics",
+    "name": "Kholysthenics",
+    "tagline": "Five months of workouts rescued from a phone and turned into a coach.",
+    "description": "A weighted calisthenics program named after Kholy, the coach whose method it follows: Kholy + sthenos, the strength of Kholy. Five months of training lived only in a phone notes app. This project got all 51 workouts out and turned them into a training log and a coach that plans what comes next.",
+    "tags": [
+      "TypeScript",
+      "React",
+      "Android",
+      "adb"
+    ],
+    "image": null,
+    "featured": true,
+    "series": {
+      "trailer": null,
+      "episodes": [
+        {
+          "n": 1,
+          "title": "51 workouts trapped in a phone",
+          "youtubeId": null
+        },
+        {
+          "n": 2,
+          "title": "Eight notes out of fifty-one",
+          "youtubeId": null
+        },
+        {
+          "n": 3,
+          "title": "The corruption that wasn't",
+          "youtubeId": null
+        },
+        {
+          "n": 4,
+          "title": "What 51 sessions actually say",
+          "youtubeId": null
+        },
+        {
+          "n": 5,
+          "title": "The page that said \"Loading…\" forever",
+          "youtubeId": null
+        },
+        {
+          "n": 6,
+          "title": "A coach that corrects itself",
+          "youtubeId": null
+        },
+        {
+          "n": 7,
+          "title": "When the coach is wrong",
+          "youtubeId": null
+        },
+        {
+          "n": 8,
+          "title": "Thirty-eight days off",
+          "youtubeId": null
+        },
+        {
+          "n": 9,
+          "title": "Two apps, one of them wrong",
+          "youtubeId": null
+        }
+      ]
+    },
+    "demo": null,
+    "repo": null,
+    "links": []
+  },
+  {
+    "slug": "volleyball-ai",
+    "name": "Volleyball AI",
+    "tagline": "An AI that finds the rallies and jumps in my volleyball videos and cuts the highlights.",
+    "description": "It finds the rallies, jumps and best moments in my volleyball videos. I fix and star them in an editor, and it cuts the highlight videos.",
+    "tags": [
+      "Python",
+      "Computer vision",
+      "FFmpeg"
+    ],
+    "image": null,
+    "featured": true,
+    "series": {
+      "trailer": {
+        "title": "Start with the ending",
+        "youtubeId": null
+      },
+      "episodes": [
+        {
+          "n": 1,
+          "title": "The idea",
+          "youtubeId": null
+        },
+        {
+          "n": 2,
+          "title": "First AI test",
+          "youtubeId": null
+        },
+        {
+          "n": 3,
+          "title": "Real footage hits back",
+          "youtubeId": null
+        },
+        {
+          "n": 4,
+          "title": "The 83-second rally",
+          "youtubeId": null
+        },
+        {
+          "n": 5,
+          "title": "Building the editor",
+          "youtubeId": null
+        },
+        {
+          "n": 6,
+          "title": "The accuracy trap",
+          "youtubeId": null
+        },
+        {
+          "n": 7,
+          "title": "Share it",
+          "youtubeId": null
+        },
+        {
+          "n": 8,
+          "title": "Teaching it to see jumps",
+          "youtubeId": null
+        },
+        {
+          "n": 9,
+          "title": "What do I actually want?",
+          "youtubeId": null
+        },
+        {
+          "n": 10,
+          "title": "How I use it now",
+          "youtubeId": null
+        }
+      ]
+    },
+    "demo": null,
+    "repo": null,
+    "links": []
+  },
+  {
+    "slug": "volleyball-button",
+    "name": "Volleyball score button",
+    "tagline": "A button on a t-shirt: one click adds a point, a double click takes it back.",
+    "description": "A button worn on a t-shirt during a game. One click adds a point, a double click takes it back. It sends the click over ESP-NOW to a receiver box, which updates a scoreboard website over the phone hotspot.",
+    "tags": [
+      "ESP32-C3",
+      "Arduino",
+      "ESP-NOW",
+      "PlatformIO"
+    ],
+    "image": null,
+    "featured": false,
+    "series": null,
+    "demo": null,
+    "repo": null,
+    "links": []
+  },
+  {
+    "slug": "volleyball-reels",
+    "name": "Volleyball reel grading",
+    "tagline": "Colour-grading volleyball reels for Instagram with DaVinci Resolve.",
+    "description": "Colour-corrects and grades volleyball reels for Instagram with the free DaVinci Resolve. One saved volleyball look, applied and checked reel by reel before anything is published.",
+    "tags": [
+      "DaVinci Resolve",
+      "Lua",
+      "Python"
+    ],
+    "image": null,
+    "featured": false,
+    "series": null,
+    "demo": null,
+    "repo": null,
+    "links": []
+  },
+  {
     "slug": "khemical",
     "name": "Drug-Drug Interaction Prediction",
     "tagline": "Predicts drug-drug interactions with graph neural networks.",
