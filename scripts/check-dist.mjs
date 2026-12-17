@@ -77,13 +77,37 @@ export function checkNoMacPaths(distDir) {
     .map((file) => `${file} contains a Mac folder path (/Users/)`);
 }
 
+const MAX_PAGE_JS = 300000;
+
+/** A project page loads no three.js and at most MAX_PAGE_JS bytes of JavaScript. */
+export function checkPageWeight(distDir, projects) {
+  const errors = [];
+  for (const { slug } of projects) {
+    const file = join(distDir, "projects", slug, "index.html");
+    if (!existsSync(file)) continue; // checkPages reports it
+    const html = readFileSync(file, "utf8");
+    const scripts = [
+      ...html.matchAll(/<script[^>]*\ssrc="\/([^"]+\.js)"/g),
+      ...html.matchAll(/<link[^>]*rel="modulepreload"[^>]*\shref="\/([^"]+\.js)"/g),
+    ].map((m) => m[1]);
+    let bytes = 0;
+    for (const script of new Set(scripts)) {
+      const body = readFileSync(join(distDir, script), "utf8");
+      bytes += Buffer.byteLength(body);
+      if (body.includes("WebGLRenderer")) errors.push(`${slug}: loads three.js (${script})`);
+    }
+    if (bytes > MAX_PAGE_JS) errors.push(`${slug}: ${bytes} bytes of JS (max ${MAX_PAGE_JS})`);
+  }
+  return errors;
+}
+
 function loadProjects() {
   const file = join(root, "src/data/projects.json");
   return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
 }
 
 // Every check* function in this file. Each gets (distDir, projects) and returns error strings.
-const CHECKS = [checkFonts, checkPages, checkReserved, checkNoMacPaths];
+const CHECKS = [checkFonts, checkPages, checkReserved, checkNoMacPaths, checkPageWeight];
 
 /** Runs every check against dist/ and returns all errors. */
 export function runChecks(distDir = join(root, "dist")) {
