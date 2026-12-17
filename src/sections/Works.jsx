@@ -1,9 +1,13 @@
 import { Icon } from "@iconify/react/dist/iconify.js";
 import AnimatedHeaderSection from "../components/AnimatedHeaderSection";
-import { projects } from "../constants";
+import { projects } from "../data/projects.js";
+import { TitleCard } from "../pages/TitleCard.jsx";
+import { workCards } from "./workCards.js";
 import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+
+const cards = workCards(projects);
 
 const Works = () => {
   const overlayRefs = useRef([]);
@@ -112,16 +116,14 @@ const Works = () => {
         className="relative flex flex-col font-light"
         onMouseMove={handleMouseMove}
       >
-        {projects.map((project, index) => (
+        {cards.map((card, index) => (
           <a
-            key={project.id}
+            key={card.slug}
             id="project"
             className="relative flex flex-col gap-1 py-5 cursor-pointer group md:gap-0"
             onMouseEnter={() => handleMouseEnter(index)}
             onMouseLeave={() => handleMouseLeave(index)}
-            href={project.href}
-            target="_blank"
-            rel="noreferrer"
+            href={card.href}
           >
             {/* overlay */}
             <div
@@ -134,7 +136,7 @@ const Works = () => {
             {/* title */}
             <div className="flex justify-between px-10 text-black transition-all duration-500 md:group-hover:px-12 md:group-hover:text-white">
               <h2 className="lg:text-[32px] text-[26px] leading-none">
-                {project.name}
+                {card.name}
               </h2>
               <Icon icon="lucide:arrow-up-right" className="md:size-6 size-5" />
             </div>
@@ -142,27 +144,33 @@ const Works = () => {
             <div className="w-full h-0.5 bg-black/80" />
             {/* framework */}
             <div className="flex px-10 text-xs leading-loose uppercase transtion-all duration-500 md:text-sm gap-x-5 md:group-hover:px-12">
-              {project.frameworks.map((framework) => (
+              {card.tags.map((tag) => (
                 <p
-                  key={framework.id}
+                  key={tag}
                   className="text-black transition-colors duration-500 md:group-hover:text-white"
                 >
-                  {framework.name}
+                  {tag}
                 </p>
               ))}
             </div>
             {/* mobile preview image */}
             <div className="relative flex items-center justify-center px-10 md:hidden h-[400px]">
-              <img
-                src={project.bgImage}
-                alt={`${project.name}-bg-image`}
-                className="object-cover w-full h-full rounded-md brightness-50"
-              />
-              <img
-                src={project.image}
-                alt={`${project.name}-image`}
-                className="absolute bg-center px-14 rounded-xl"
-              />
+              {card.image ? (
+                <>
+                  <img
+                    src={card.image}
+                    alt=""
+                    className="object-cover w-full h-full rounded-md brightness-50"
+                  />
+                  <img
+                    src={card.image}
+                    alt={card.name}
+                    className="absolute bg-center px-14 rounded-xl"
+                  />
+                </>
+              ) : (
+                <TitleCard name={card.name} className="rounded-md" />
+              )}
             </div>
           </a>
         ))}
@@ -171,15 +179,24 @@ const Works = () => {
           ref={previewRef}
           className="fixed -top-2/6 left-0 z-50 overflow-hidden border-8 border-black pointer-events-none w-[960px] md:block hidden opacity-0"
         >
-          {currentIndex !== null && (
-            <img
-              src={projects[currentIndex].image}
-              alt="preview"
-              className="object-cover w-full h-full"
-            />
-          )}
+          {currentIndex !== null &&
+            (cards[currentIndex].image ? (
+              <img
+                src={cards[currentIndex].image}
+                alt="preview"
+                className="object-cover w-full h-full"
+              />
+            ) : (
+              <TitleCard name={cards[currentIndex].name} className="h-[540px]" />
+            ))}
         </div>
       </div>
+      <a
+        href="/projects/"
+        className="self-end px-10 py-8 text-xl underline md:text-2xl underline-offset-4"
+      >
+        All projects →
+      </a>
     </section>
   );
 };

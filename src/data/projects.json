@@ -1,0 +1,101 @@
+[
+  {
+    "slug": "khemical",
+    "name": "Drug-Drug Interaction Prediction",
+    "tagline": "Predicts drug-drug interactions with graph neural networks.",
+    "description": "Deep learning graduation project using SMILES strings and graph neural networks to predict drug-drug interactions. Implemented advanced AI techniques for pharmaceutical safety analysis with high-accuracy predictions.",
+    "tags": [
+      "Python",
+      "PyTorch",
+      "Graph Neural Networks",
+      "Deep Learning"
+    ],
+    "image": "/assets/projects/ddi.webp",
+    "featured": true,
+    "series": null,
+    "demo": null,
+    "repo": "https://github.com/PeterMina/Khemical",
+    "links": []
+  },
+  {
+    "slug": "kando",
+    "name": "Kando — Kanban Task Manager",
+    "tagline": "A Kanban board that turns task lists into clear boards.",
+    "description": "A modern, intuitive Kanban-based task manager designed to bring clarity and control to any project. Built for teams and individuals who value efficiency, transforming chaotic task lists into clear, actionable visual boards.",
+    "tags": [
+      "React.js",
+      "Tailwind CSS",
+      "Kanban"
+    ],
+    "image": "/assets/projects/kando.webp",
+    "featured": true,
+    "series": null,
+    "demo": {
+      "kind": "live",
+      "url": "https://petermina.github.io/Kando/"
+    },
+    "repo": "https://github.com/PeterMina/Kando",
+    "links": []
+  },
+  {
+    "slug": "snake-ai",
+    "name": "Snake AI — Reinforcement Learning Agent",
+    "tagline": "An agent that taught itself to play Snake.",
+    "description": "A reinforcement learning agent that learns to play the classic Snake game using a neural network and Q-learning. Features a full game implementation with rendering, model architecture with training logic, and an agent that learns from experience.",
+    "tags": [
+      "Python",
+      "PyTorch",
+      "Reinforcement Learning",
+      "Q-Learning"
+    ],
+    "image": "/assets/projects/snake.webp",
+    "featured": true,
+    "series": null,
+    "demo": null,
+    "repo": "https://github.com/PeterMina/Snake-AI-Trainer",
+    "links": []
+  },
+  {
+    "slug": "alex-eagles",
+    "name": "Autonomous Drone System (Alex Eagles)",
+    "tagline": "Helping drones see: YOLOv8 detection at 96% accuracy.",
+    "description": "Computer vision system for autonomous drone navigation using YOLOv8 object detection with 96% accuracy. Integrated real-time processing capabilities for intelligent flight path optimization.",
+    "tags": [
+      "Python",
+      "YOLOv8",
+      "OpenCV",
+      "Computer Vision"
+    ],
+    "image": "/assets/projects/alexeagles.webp",
+    "featured": true,
+    "series": null,
+    "demo": null,
+    "repo": null,
+    "links": [
+      {
+        "label": "Team site",
+        "url": "https://alex-eagles.com/"
+      }
+    ]
+  },
+  {
+    "slug": "space-apps-2024",
+    "name": "NASA Space Apps 2024 — Global Nominee",
+    "tagline": "An exoplanet explorer with an AI chatbot.",
+    "description": "Exoplanet exploration platform with an integrated AI chatbot for the NASA Space Apps Challenge 2024. Features interactive visualizations and an intelligent query system for space data analysis. Recognized as a Global Nominee.",
+    "tags": [
+      "React.js",
+      "AI Chatbot",
+      "Data Visualization"
+    ],
+    "image": "/assets/projects/spaceeagles.webp",
+    "featured": true,
+    "series": null,
+    "demo": {
+      "kind": "live",
+      "url": "https://spaceeagles.vercel.app"
+    },
+    "repo": null,
+    "links": []
+  }
+]
