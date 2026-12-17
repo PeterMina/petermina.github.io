@@ -2,7 +2,7 @@ import { Series } from "./Series.jsx";
 import { TitleCard } from "./TitleCard.jsx";
 import { TryIt } from "./TryIt.jsx";
 
-const linkClass = "underline underline-offset-4 decoration-2 hover:text-gold focus-visible:outline-4 focus-visible:outline-gold";
+const linkClass = "underline underline-offset-4 decoration-2 hover:decoration-gold focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black";
 
 export function PageNav() {
   return (
@@ -63,6 +63,10 @@ export function ProjectPage({ project }) {
           </ul>
         )}
       </section>
+
+      <div className="mt-16 border-t-2 border-black">
+        <PageNav />
+      </div>
     </main>
   );
 }

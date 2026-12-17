@@ -15,7 +15,7 @@ export function ProjectsIndex({ projects }) {
       <ul className="grid gap-x-10 gap-y-16 mt-16 md:grid-cols-2">
         {projects.map((project) => (
           <li key={project.slug}>
-            <a href={`/projects/${project.slug}/`} className="block group focus-visible:outline-4 focus-visible:outline-gold">
+            <a href={`/projects/${project.slug}/`} className="block group focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black">
               <div className="border-8 border-black aspect-video">
                 {project.image ? (
                   <img src={project.image} alt="" loading="lazy" className="object-cover w-full h-full" />

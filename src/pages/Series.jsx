@@ -60,12 +60,12 @@ export function Series({ series }) {
               <button
                 type="button"
                 onClick={() => watch(row)}
-                className="px-4 py-2 text-base bg-black shrink-0 text-primary hover:bg-gold hover:text-black focus-visible:outline-4 focus-visible:outline-gold"
+                className="px-4 py-2 text-base bg-black shrink-0 text-primary hover:bg-gold hover:text-black focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-black"
               >
                 Watch
               </button>
             ) : (
-              <span className="text-base font-light shrink-0 text-SageGray">Coming soon</span>
+              <span className="text-base font-light shrink-0 text-DarkLava">Coming soon</span>
             )}
           </li>
         ))}

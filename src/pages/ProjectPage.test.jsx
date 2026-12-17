@@ -111,3 +111,25 @@ test("a tall clip fits on the screen with its controls", () => {
   expect(video).toContain("max-h-[80vh]");
   expect(video).toContain("object-contain");
 });
+
+test("the end of a page links back to all projects and home", () => {
+  const h = html(withSeriesAndDemo);
+  const end = h.slice(h.indexOf("Built with"));
+  expect(end).toContain('href="/projects/"');
+  expect(end).toContain('href="/"');
+});
+
+test("status text and focus rings are readable on the light page", () => {
+  const h = html({ ...withSeriesAndDemo, links: [{ label: "Site", url: "https://example.com" }] });
+  expect(h).toMatch(/class="[^"]*text-DarkLava[^"]*">Coming soon</);
+  expect(h).not.toMatch(/outline-gold|hover:text-gold|text-SageGray/);
+  expect(h).toContain("focus-visible:outline-black");
+  expect(renderToString(<ProjectsIndex projects={[withSeries]} />)).not.toMatch(/outline-gold/);
+});
+
+test("a single screenshot uses the full width", () => {
+  const one = html({ ...base, demo: { kind: "images", images: ["/assets/a.jpg"] } });
+  const two = html({ ...base, demo: { kind: "images", images: ["/assets/a.jpg", "/assets/b.jpg"] } });
+  expect(one).not.toContain("md:grid-cols-2");
+  expect(two).toContain("md:grid-cols-2");
+});
