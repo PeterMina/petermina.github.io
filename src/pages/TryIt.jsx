@@ -20,7 +20,7 @@ export function TryIt({ demo, name }) {
       {demo.kind === "clip" && (
         <div className="border-8 border-black bg-black">
           <video
-            className="block w-full"
+            className="block w-full max-h-[80vh] object-contain"
             src={demo.src}
             poster={demo.poster}
             muted
