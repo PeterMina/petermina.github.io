@@ -104,3 +104,10 @@ test("PageRoot renders the matching project or the index", () => {
   expect(renderToString(<PageRoot page="project" slug="stepup" projects={[base]} />)).toContain("StepUp");
   expect(renderToString(<PageRoot page="index" projects={[base]} />)).toContain('href="/projects/stepup/"');
 });
+
+test("a tall clip fits on the screen with its controls", () => {
+  const h = html({ ...base, demo: { kind: "clip", src: "/assets/c.mp4", poster: "/assets/c.jpg" } });
+  const video = h.match(/<video[^>]*>/)[0];
+  expect(video).toContain("max-h-[80vh]");
+  expect(video).toContain("object-contain");
+});
