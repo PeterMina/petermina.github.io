@@ -1,7 +1,7 @@
 // Checks the built site in dist/ before it is published.
 // Run: node scripts/check-dist.mjs  (after `vite build`). Exits 1 on any problem.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = resolve(fileURLToPath(import.meta.url), "../..");
@@ -21,13 +21,69 @@ export function checkFonts(distDir) {
   return [...new Set(errors)];
 }
 
+/** Every project has its own built page with its own title, description, canonical and preview image. */
+export function checkPages(distDir, projects) {
+  const errors = [];
+  if (!existsSync(join(distDir, "projects/index.html"))) errors.push("no dist/projects/index.html");
+  for (const { slug, name } of projects) {
+    const file = join(distDir, "projects", slug, "index.html");
+    if (!existsSync(file)) {
+      errors.push(`${slug}: no dist/projects/${slug}/index.html`);
+      continue;
+    }
+    const html = readFileSync(file, "utf8");
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+    if (!title.includes(escape(name))) errors.push(`${slug}: <title> does not contain the name`);
+    if (!/<meta name="description" content="[^"]+">/.test(html)) errors.push(`${slug}: no meta description`);
+    if (!html.includes(`<link rel="canonical" href="https://petermina.github.io/projects/${slug}/">`)) {
+      errors.push(`${slug}: canonical is not https://petermina.github.io/projects/${slug}/`);
+    }
+    if (!/<meta property="og:image" content="https:\/\/petermina\.github\.io\/[^"]+">/.test(html)) {
+      errors.push(`${slug}: og:image is missing or not absolute`);
+    }
+  }
+  const notFound = join(distDir, "404.html");
+  if (!existsSync(notFound) || !readFileSync(notFound, "utf8").includes('href="/projects/"')) {
+    errors.push("404.html does not link to /projects/");
+  }
+  return errors;
+}
+
+function escape(s) {
+  return s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+// Other repos' GitHub Pages sites live at these addresses; dist/ must never shadow them.
+const RESERVED = ["kando", "kholysthenics-app", "snake-ai-trainer", "3dportfolio"];
+
+export function checkReserved(distDir) {
+  return readdirSync(distDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && RESERVED.includes(entry.name.toLowerCase()))
+    .map((entry) => `dist/${entry.name} would hide the ${entry.name} repo's Pages site`);
+}
+
+function textFiles(dir, base = dir) {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) return textFiles(full, base);
+    return /\.(html|js|css|json)$/.test(entry.name) ? [relative(base, full)] : [];
+  });
+}
+
+/** No built text file may contain a Mac folder path. */
+export function checkNoMacPaths(distDir) {
+  return textFiles(distDir)
+    .filter((file) => readFileSync(join(distDir, file), "utf8").includes("/Users/"))
+    .map((file) => `${file} contains a Mac folder path (/Users/)`);
+}
+
 function loadProjects() {
   const file = join(root, "src/data/projects.json");
   return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
 }
 
 // Every check* function in this file. Each gets (distDir, projects) and returns error strings.
-const CHECKS = [checkFonts];
+const CHECKS = [checkFonts, checkPages, checkReserved, checkNoMacPaths];
 
 /** Runs every check against dist/ and returns all errors. */
 export function runChecks(distDir = join(root, "dist")) {
