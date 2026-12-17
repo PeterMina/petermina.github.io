@@ -1,13 +1,23 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Shows the video's thumbnail and loads YouTube's player only when tapped,
 // so a project page stays light until someone actually wants to watch.
+// autoplay is set when a "Watch" button below asked for this video: the player
+// then starts at once and is scrolled into view.
 export function YouTubeFacade({ youtubeId, title, autoplay = false }) {
   const [playing, setPlaying] = useState(autoplay);
+  const frame = useRef(null);
+
+  useEffect(() => {
+    if (!playing) return;
+    if (autoplay) frame.current?.scrollIntoView?.({ block: "center" });
+    frame.current?.focus();
+  }, [playing, autoplay]);
 
   if (playing) {
     return (
       <iframe
+        ref={frame}
         className="block w-full h-full"
         src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1`}
         title={title}
@@ -21,7 +31,7 @@ export function YouTubeFacade({ youtubeId, title, autoplay = false }) {
     <button
       type="button"
       onClick={() => setPlaying(true)}
-      className="relative block w-full h-full group focus-visible:outline-4 focus-visible:outline-gold"
+      className="relative block w-full h-full group focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-gold"
       aria-label={`Play: ${title}`}
     >
       <img
