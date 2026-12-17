@@ -133,3 +133,16 @@ test("each series has every planned episode", () => {
   expect(bySlug.stepup.series.episodes[0].title).toBe("Why I am copying a $400 chess board");
   expect(bySlug.kholysthenics.series.episodes[4].title).toBe('The page that said "Loading…" forever');
 });
+
+test("the approved pictures and clips are on their projects", () => {
+  const bySlug = Object.fromEntries(projects.map((x) => [x.slug, x]));
+  const dir = (slug) => `/assets/projects/${slug}`;
+  expect(bySlug.stepup.image).toBe(`${dir("stepup")}/hero.jpg`);
+  expect(bySlug.stepup.demo).toEqual({ kind: "images", images: [`${dir("stepup")}/demo-1.jpg`] });
+  for (const slug of ["volleyball-ai", "volleyball-reels"]) {
+    expect(bySlug[slug].image).toBe(`${dir(slug)}/hero.jpg`);
+    expect(bySlug[slug].demo).toEqual({ kind: "clip", src: `${dir(slug)}/clip.mp4`, poster: `${dir(slug)}/poster.jpg` });
+  }
+  expect(bySlug.kholysthenics.image).toBeNull();
+  expect(bySlug["volleyball-button"].image).toBeNull();
+});

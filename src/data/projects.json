@@ -11,7 +11,7 @@
       "chess.js",
       "Computer vision"
     ],
-    "image": null,
+    "image": "/assets/projects/stepup/hero.jpg",
     "featured": true,
     "series": {
       "trailer": null,
@@ -73,7 +73,12 @@
         }
       ]
     },
-    "demo": null,
+    "demo": {
+      "kind": "images",
+      "images": [
+        "/assets/projects/stepup/demo-1.jpg"
+      ]
+    },
     "repo": null,
     "links": []
   },
@@ -154,7 +159,7 @@
       "Computer vision",
       "FFmpeg"
     ],
-    "image": null,
+    "image": "/assets/projects/volleyball-ai/hero.jpg",
     "featured": true,
     "series": {
       "trailer": {
@@ -214,7 +219,11 @@
         }
       ]
     },
-    "demo": null,
+    "demo": {
+      "kind": "clip",
+      "src": "/assets/projects/volleyball-ai/clip.mp4",
+      "poster": "/assets/projects/volleyball-ai/poster.jpg"
+    },
     "repo": null,
     "links": []
   },
@@ -246,10 +255,14 @@
       "Lua",
       "Python"
     ],
-    "image": null,
+    "image": "/assets/projects/volleyball-reels/hero.jpg",
     "featured": false,
     "series": null,
-    "demo": null,
+    "demo": {
+      "kind": "clip",
+      "src": "/assets/projects/volleyball-reels/clip.mp4",
+      "poster": "/assets/projects/volleyball-reels/poster.jpg"
+    },
     "repo": null,
     "links": []
   },
